@@ -1,0 +1,5 @@
+employee_id,email,full_name,department,status
+1001,jane.doe@kenings.com,Jane Doe,Engineering,active
+1002,john.smith@kenings.com,John Smith,Sales,active
+1003,amara.okoye@kenings.com,Amara Okoye,Engineering,active
+1004,li.wei@kenings.com,Li Wei,Operations,terminated

@@ -1,0 +1,31 @@
+# Merged on top of the auto-generated homeserver.yaml (see run.sh).
+# Only the settings that differ from Synapse's defaults live here, so an
+# upstream Synapse upgrade never makes us reconcile a full hand-edited config.
+
+database:
+  name: psycopg2
+  args:
+    user: synapse
+    password: "__POSTGRES_PASSWORD__"
+    database: synapse
+    host: postgres
+    port: 5432
+    cp_min: 5
+    cp_max: 10
+
+# Employees are provisioned by scripts/sync_employees.py from the HR export,
+# not by self-service signup.
+enable_registration: false
+
+# Internal company tool: never federate with the public Matrix network.
+federation_domain_whitelist: []
+
+app_name: "Kenings Chat"
+
+# Compliance default — align with whatever record-retention policy Kenings
+# actually has before going to production.
+retention:
+  enabled: true
+  default_policy:
+    min_lifetime: 1d
+    max_lifetime: 2y
