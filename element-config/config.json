@@ -1,0 +1,36 @@
+{
+  "default_server_config": {
+    "m.homeserver": {
+      "base_url": "http://localhost:8008",
+      "server_name": "chat.kenings.local"
+    }
+  },
+  "brand": "Kenings Chat",
+  "default_theme": "light",
+  "disable_guests": true,
+  "disable_3pid_login": true,
+  "disable_login_language_selector": true,
+  "show_labs_settings": false,
+  "settingDefaults": {
+    "UIFeature.identityServer": false,
+    "UIFeature.thirdPartyId": false
+  },
+  "features": {
+    "feature_pinning": true,
+    "feature_state_counters": false
+  },
+  "custom_translations_url": null,
+  "custom_themes": [
+    {
+      "name": "Kenings",
+      "is_dark": false,
+      "colors": {
+        "accent-color": "#25D366",
+        "primary-color": "#075E54",
+        "sidebar-color": "#111B21",
+        "roomlist-background-color": "#F0F2F5",
+        "timeline-background-color": "#EFEAE2"
+      }
+    }
+  ]
+}

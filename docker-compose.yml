@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: kenings-postgres
+    environment:
+      POSTGRES_USER: synapse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: synapse
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U synapse"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  synapse:
+    image: matrixdotorg/synapse:latest
+    container_name: kenings-synapse
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SYNAPSE_SERVER_NAME: ${MATRIX_SERVER_NAME:-chat.kenings.local}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - synapse_data:/data
+      - ./synapse/homeserver-overrides.yaml:/homeserver-overrides.yaml:ro
+      - ./synapse/run.sh:/run.sh:ro
+    entrypoint: ["sh", "/run.sh"]
+    ports:
+      - "8008:8008"
+    restart: unless-stopped
+
+  element:
+    image: vectorim/element-web:latest
+    container_name: kenings-element
+    depends_on:
+      - synapse
+    volumes:
+      - ./element-config/config.json:/app/config.json:ro
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  synapse_data:
